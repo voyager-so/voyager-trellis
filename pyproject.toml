@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voyager-trellis"
+version = "0.1.0"
+description = "TRELLIS.2-Turbo: 10 image-to-3D variations in seconds, then refine the pick into a textured GLB (CLI + Python API)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# torch and the `trellis2` package (github.com/microsoft/TRELLIS.2 + its CUDA extensions) are installed separately:
+# they depend on your CUDA / torch build. See README.
+dependencies = [
+    "numpy",
+    "pillow",
+    "huggingface_hub>=0.24",
+    "safetensors",
+]
+
+[project.optional-dependencies]
+export = ["warp-lang>=1.10.0", "meshoptimizer>=0.2.30a0", "xatlas>=0.0.10", "opencv-python-headless"]
+space = ["gradio>=5", "spaces"]
+
+[project.scripts]
+voyager-trellis = "voyager_trellis.cli:main"
+
+[project.urls]
+Homepage = "https://huggingface.co/voyager-so/TRELLIS.2-Turbo"
+Repository = "https://github.com/voyager-so/voyager-trellis"
+
+[tool.setuptools.packages.find]
+include = ["voyager_trellis*"]
