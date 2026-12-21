@@ -290,7 +290,7 @@ class TrellisTurbo:
     # ------------------------------------------------------------------------------------------------ refine
     @torch.no_grad()
     def refine(self, source, index=None, path="refined.glb", resolution=1024, hr_steps=None, tex_steps=None,
-               cfg=None, target_tris=50000, tex_size=2048, export_backend="auto", seed=None):
+               cfg=None, target_tris=700000, tex_size=2048, export_backend="auto", seed=None):
         """source: a VariationSet (or a path to one saved with .save()) plus `index`, or an image plus `seed`
         (re-creates that seed's variation first). Continues the variation's own 512 shape latent, so the GLB
         matches the preview. -> dict(path, timings, ...)."""

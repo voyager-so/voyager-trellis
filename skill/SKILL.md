@@ -16,7 +16,7 @@ Two steps, always in this order:
 voyager-trellis generate chair.png --variations 10 --preview --out out/chair
 # -> out/chair/grid.png (labels "#k seed s"), variation_XX.png, variations.pt; JSON on stdout
 voyager-trellis refine --from out/chair/variations.pt --pick 3 --out out/chair/chair.glb
-# -> textured GLB (50k tris, 2048 px PBR textures by default); JSON on stdout with timings
+# -> textured GLB (700k target triangles, 2048 px PBR textures by default); JSON on stdout with timings
 ```
 
 Every command prints **one JSON line on stdout** (paths, kept/dropped variations, timings, which weights were
@@ -31,6 +31,7 @@ used). Parse that instead of scraping logs (logs go to stderr).
 | need colour in the previews | add `--color` (runs the texture flow at 512; a bit slower) |
 | need preview meshes as files (e.g. to drop into an engine) | add `--glb` (light vertex-colour/grey GLBs, ~20k tris each) |
 | want to reproduce a variation later without the `.pt` | `refine img.png --seed S` (S = seed shown in the grid label) |
+| low-poly textured preview | add `--target-tris 50000` to `generate` or `refine` |
 | lighter / faster final asset | `refine ... --resolution 512 --target-tris 20000 --tex-size 1024` |
 | small GPU (8-16 GB) | add `--low-vram` (stage-by-stage offload, ~3 GB peak, slower) |
 | check setup without a GPU job | `voyager-trellis info` |

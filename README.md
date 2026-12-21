@@ -2,6 +2,12 @@
 
 Generate ten 3D previews from one image using the TRELLIS.2-Turbo CLI or Python API, then refine your pick into a textured GLB. Get the [TRELLIS.2-Turbo weights](https://huggingface.co/voyager-so/TRELLIS.2-Turbo) or try the hosted version at [Voyager](https://voyager.so).
 
+## Triangle budget
+
+Textured GLBs target **700,000 triangles** with 2048² textures. The final count depends on the mesh.
+Pass `--target-tris 50000` to `generate` or `refine` for a faster, low-poly preview.
+Smooth surfaces can look faceted at this setting.
+
 ## Install
 
 Use Python 3.10 or later and an NVIDIA CUDA environment. Follow Microsoft's TRELLIS.2 setup for PyTorch and the matching CUDA extensions, and make `trellis2` importable in that environment. [Microsoft TRELLIS.2 setup](https://github.com/microsoft/TRELLIS.2)

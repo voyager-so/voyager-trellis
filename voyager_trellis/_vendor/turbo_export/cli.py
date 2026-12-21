@@ -1,6 +1,6 @@
 """CLI: export a saved TRELLIS.2 decoded output (.pt dict with vertices/faces/coords/attrs/voxel_size) to GLB.
 
-    python -m turbo.export decoded.pt out.glb [--mode full|preview] [--target-tris 50000] [--tex-size 2048]
+    python -m turbo.export decoded.pt out.glb [--mode full|preview] [--target-tris 700000] [--tex-size 2048]
                                               [--format png|jpg] [--no-remesh] [--remesh-res 512] [--timings]
 Save a decoded output from Python with turbo.export.cli.save_decoded(mesh, "decoded.pt").
 """
@@ -33,7 +33,7 @@ def main(argv=None):
     ap.add_argument("decoded")
     ap.add_argument("out")
     ap.add_argument("--mode", default="full", choices=["full", "preview"])
-    ap.add_argument("--target-tris", type=int, default=50000)
+    ap.add_argument("--target-tris", type=int, default=700000)
     ap.add_argument("--tex-size", type=int, default=2048)
     ap.add_argument("--format", default="png", choices=["png", "jpg"])
     ap.add_argument("--png-level", type=int, default=1)

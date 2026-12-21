@@ -71,7 +71,7 @@ def _to_gltf_axes(P):
     return torch.stack([P[:, 0], P[:, 2], -P[:, 1]], 1)
 
 
-def export_glb(decoded, path=None, mode="full", target_tris=50000, tex_size=2048, remesh=True, remesh_res=512,
+def export_glb(decoded, path=None, mode="full", target_tris=700000, tex_size=2048, remesh=True, remesh_res=512,
                project=True, tex_format="png", png_level=1, jpeg_quality=90, simplify_backend="auto",
                uv_backend="auto", preview_tris=None, background=False, timings=None, pack_opts=None,
                simplify_opts=None, remesh_backend="auto", use_cumesh=None, precluster=None):
@@ -82,9 +82,8 @@ def export_glb(decoded, path=None, mode="full", target_tris=50000, tex_size=2048
     target_tris: face budget after simplification (preview uses preview_tris or target_tris).
     tex_size: texture resolution (square). tex_format: "png" | "jpg".
     remesh: dual-contouring remesh before simplifying (stock behaviour with remesh=True); remesh_res caps its grid
-            resolution (default 512: for 1024 outputs this halves export time with no measurable loss at 50k tris,
-            see docs/turbo/export.md; None = the voxel grid's own resolution, like stock). Texture attributes are
-            always sampled from the full-resolution voxels.
+            resolution at 512 by default. Set None to use the decoded voxel grid's own resolution.
+            Texture attributes are always sampled from the full-resolution voxels.
     project: project texels onto the full-resolution decoded surface before sampling attributes (stock behaviour).
     background: with a path, return a Future that finishes encoding + writing in a thread (textures are ready).
     timings: optional dict that receives per-step seconds (adds cuda syncs).

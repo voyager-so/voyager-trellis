@@ -50,7 +50,7 @@ def _stock(decoded, path, mode, target_tris, tex_size):
     return path
 
 
-def export_glb(decoded, path, mode="full", target_tris=50000, tex_size=2048, backend="auto"):
+def export_glb(decoded, path, mode="full", target_tris=700000, tex_size=2048, backend="auto"):
     """decoded: trellis2 MeshWithVoxel or a dict(vertices, faces, coords, attrs, voxel_size, ...). -> dict."""
     t0 = time.perf_counter()
     m = fast_backend() if backend in ("auto", "voyager") else None
