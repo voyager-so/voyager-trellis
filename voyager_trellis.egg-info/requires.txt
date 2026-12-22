@@ -1,0 +1,14 @@
+numpy
+pillow
+huggingface_hub>=0.24
+safetensors
+
+[export]
+warp-lang>=1.10.0
+meshoptimizer>=0.2.30a0
+xatlas>=0.0.10
+opencv-python-headless
+
+[space]
+gradio>=5
+spaces

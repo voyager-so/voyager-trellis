@@ -32,7 +32,7 @@ used). Parse that instead of scraping logs (logs go to stderr).
 | need preview meshes as files (e.g. to drop into an engine) | add `--glb` (light vertex-colour/grey GLBs, ~20k tris each) |
 | want to reproduce a variation later without the `.pt` | `refine img.png --seed S` (S = seed shown in the grid label) |
 | low-poly textured preview | add `--target-tris 50000` to `generate` or `refine` |
-| lighter / faster final asset | `refine ... --resolution 512 --target-tris 20000 --tex-size 1024` |
+| lighter final asset | `refine ... --resolution 512 --target-tris 20000 --tex-size 1024` |
 | small GPU (8-16 GB) | add `--low-vram` (stage-by-stage offload, ~3 GB peak, slower) |
 | check setup without a GPU job | `voyager-trellis info` |
 
@@ -52,9 +52,9 @@ in `dropped`), so labels can skip numbers.
 - **GPU required**: NVIDIA with CUDA; 24 GB comfortable, 16 GB with `--low-vram`. No Apple Silicon / CPU path.
 - **Cold start**: each CLI call loads ~16 GB of weights (about 1-2 min) before any work. For many images, use the
   Python API in one process (`TrellisTurbo.from_pretrained()` once, then `.variations()` / `.refine()` in a loop).
-- **Speed (warm, H100)**: see the timings in the JSON; previews are seconds, refine is dominated by export.
+- **Speed**: use the timings in the JSON for your hardware and export settings.
 - **Weights**: default repo `voyager-so/TRELLIS.2-Turbo`; if unavailable it falls back to `microsoft/TRELLIS.2-4B`
-  with 4-step settings (faster but visibly lower quality than the distilled weights; the JSON says
+  with 4-step settings (visibly lower quality than the distilled weights; the JSON says
   `"is_fallback": true`). The image encoder is Meta's DINOv3: the user must have accepted its licence on Hugging Face
   (gated repo) and be logged in (`hf auth login`), or set `VOYAGER_TRELLIS_DINOV3` to a mirror they are allowed to use.
 - **Output**: GLB only (glTF 2.0, Y up, PBR base colour + metallic/roughness). Not rigged, not UV-optimised for hand

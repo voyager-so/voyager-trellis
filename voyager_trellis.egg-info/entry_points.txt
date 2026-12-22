@@ -1,0 +1,2 @@
+[console_scripts]
+voyager-trellis = voyager_trellis.cli:main

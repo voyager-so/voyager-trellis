@@ -5,7 +5,7 @@ it is unreachable) we fall back to microsoft/TRELLIS.2-4B and apply our fast sam
 
 Patches (written to a small local config dir; the HF cache is never modified):
   - model entries become absolute (`<repo>/<ckpt>` or `<local dir>/<ckpt>`), so the config can live anywhere;
-  - background removal: BiRefNet (MIT, ungated) instead of briaai/RMBG-2.0 (gated, non-commercial), unless overridden;
+  - background removal: a fixed BiRefNet snapshot (MIT, ungated), unless overridden;
   - DINOv3: kept as the official gated `facebook/dinov3-vitl16-pretrain-lvd1689m` unless `dinov3=` /
     VOYAGER_TRELLIS_DINOV3 points elsewhere (you must accept Meta's DINOv3 licence on its HF page to download it).
 """
@@ -17,6 +17,7 @@ import os
 DEFAULT_REPO = "voyager-so/TRELLIS.2-Turbo"
 FALLBACK_REPO = "microsoft/TRELLIS.2-4B"
 DEFAULT_REMBG = "ZhengPeng7/BiRefNet"
+DEFAULT_REMBG_REVISION = "ee8863f3d5a45cee9a24359528309b5b8b8ced06"
 log = logging.getLogger("voyager_trellis")
 
 
@@ -70,7 +71,13 @@ def patched_config_dir(res, dinov3=None, rembg=None, low_vram=None):
     if dinov3:
         a["image_cond_model"]["args"]["model_name"] = dinov3
     rembg = rembg or os.environ.get("VOYAGER_TRELLIS_REMBG") or DEFAULT_REMBG
-    a["rembg_model"] = {"name": "BiRefNet", "args": {"model_name": rembg}}  # TRELLIS.2's BiRefNet class loads either
+    if rembg == DEFAULT_REMBG:
+        from huggingface_hub import snapshot_download
+
+        # TRELLIS.2's BiRefNet loader accepts a local path but has no revision argument.
+        rembg = snapshot_download(DEFAULT_REMBG, revision=DEFAULT_REMBG_REVISION,
+                                  allow_patterns=["config.json", "*.py", "model.safetensors"])
+    a["rembg_model"] = {"name": "BiRefNet", "args": {"model_name": rembg}}
     if low_vram is not None:
         a["low_vram"] = bool(low_vram)
     blob = json.dumps(cfg, sort_keys=True)

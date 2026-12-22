@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "voyager-trellis"
 version = "0.1.0"
-description = "TRELLIS.2-Turbo: 10 image-to-3D variations in seconds, then refine the pick into a textured GLB (CLI + Python API)."
+description = "TRELLIS.2-Turbo: 10 image-to-3D variations in one batch, then refine the pick into a textured GLB (CLI + Python API)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
