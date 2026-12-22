@@ -44,7 +44,7 @@ TRELLIS.2's code and CUDA extensions are not on PyPI and must match your torch/C
 # 1. torch with CUDA, then TRELLIS.2 (github.com/microsoft/TRELLIS.2: setup.sh builds o-voxel, CuMesh, FlexGEMM,
 #    nvdiffrast, flash-attn); make `trellis2` importable (pip install -e or PYTHONPATH)
 # 2. this package, with the fast-export extras
-pip install "voyager-trellis[export]"
+pip install "voyager-trellis[export] @ git+https://github.com/voyager-so/voyager-trellis"
 # 3. DINOv3 is gated: accept Meta's licence on huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m, then
 hf auth login
 ```

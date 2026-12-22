@@ -37,7 +37,7 @@ def backend_name():
 
 def _stock(decoded, path, mode, target_tris, tex_size):
     if mode != "full":
-        raise RuntimeError("preview export needs the voyager fast export (pip install voyager-trellis[export])")
+        raise RuntimeError("preview export needs the voyager fast export (pip install \"voyager-trellis[export] @ git+https://github.com/voyager-so/voyager-trellis\")")
     import o_voxel
     m = decoded
     if hasattr(m, "simplify"):
